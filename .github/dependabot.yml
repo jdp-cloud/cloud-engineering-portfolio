@@ -1,5 +1,9 @@
 version: 2
 
+# Monthly, one grouped pull request per directory (minor and patch updates
+# only). Major-version upgrades are ignored here and handled by hand, so a
+# breaking change never arrives as an automatic pull request.
+
 updates:
   # Keeps the GitHub Actions used by the workflows patched. The actions are
   # pinned to commit SHAs, and Dependabot proposes new SHAs with the version
@@ -7,25 +11,53 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the AWS provider and its lock file current for project 03.
   - package-ecosystem: "terraform"
     directory: "/projects/03-multi-region-hub-and-spoke-web-application-with-centralized-siem/terraform"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the AWS and archive providers and their lock file current for project 04.
   - package-ecosystem: "terraform"
     directory: "/projects/04-waf-bedrock-threat-correlation-and-soar-pipeline/terraform"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the AWS, Google and random providers and their lock file current for project 05.
   - package-ecosystem: "terraform"
     directory: "/projects/05-gcp-to-aws-ha-vpn-secure-connectivity/envs/01-ha-vpn"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the pinned Jenkins and Docker CLI base images in project 06 current.
   # Only the Dockerfile is read here. The Jenkins plugin pins in plugins.yaml and
@@ -33,13 +65,27 @@ updates:
   - package-ecosystem: "docker"
     directory: "/projects/06-jenkins-devsecops-ci-cd-pipeline/jenkins"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the Python base images of the sample app current for project 06.
   - package-ecosystem: "docker"
     directory: "/projects/06-jenkins-devsecops-ci-cd-pipeline/app"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the sample app's pinned Python dependencies current for project 06.
   # demo/requirements.vulnerable.txt is deliberately outdated, so it is not scanned:
@@ -47,28 +93,63 @@ updates:
   - package-ecosystem: "pip"
     directory: "/projects/06-jenkins-devsecops-ci-cd-pipeline/app"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the API's pinned npm dependencies current for project 07.
   - package-ecosystem: "npm"
     directory: "/projects/07-github-actions-ecs-cicd-pipeline/apps/api"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the web app's pinned npm dependencies current for project 07.
   - package-ecosystem: "npm"
     directory: "/projects/07-github-actions-ecs-cicd-pipeline/apps/web"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the API image's pinned base current for project 07.
   - package-ecosystem: "docker"
     directory: "/projects/07-github-actions-ecs-cicd-pipeline/apps/api"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the web image's pinned base current for project 07.
   - package-ecosystem: "docker"
     directory: "/projects/07-github-actions-ecs-cicd-pipeline/apps/web"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

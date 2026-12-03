@@ -7,7 +7,7 @@
 ![Focus](https://img.shields.io/badge/focus-cloud%20security-B71C1C)
 [![Secret scan](https://github.com/jdp-cloud/cloud-engineering-portfolio/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/jdp-cloud/cloud-engineering-portfolio/actions/workflows/gitleaks.yml)
 
-I'm a clinical operations leader (Associate Director level, Phase I–III, sponsor and CRO) building cloud, AI and security skills for regulated life sciences. This repository holds the hands-on cloud infrastructure, Kubernetes, CI/CD and security projects behind that work. My long-term focus is cloud security and AI platform engineering, especially where GxP, HIPAA and audit-readiness experience matters.
+I'm a clinical operations leader and cloud/DevSecOps engineer. After 15+ years running Phase I–III trials for sponsors and CROs (former Associate Director, Clinical Operations), I now build secure CI/CD pipelines, Kubernetes platforms and Terraform on AWS and GCP. This repository holds those hands-on projects. Each one shows its evidence and says plainly what is proven, what is not, and what I would change for production. My focus is cloud security, DevSecOps and AI automation, especially in regulated environments where GxP, HIPAA and audit readiness matter.
 
 [LinkedIn](https://www.linkedin.com/in/jacques-payne-1ba7b43) | [GitHub](https://github.com/jdp-cloud)
 
@@ -15,7 +15,7 @@ I'm a clinical operations leader (Associate Director level, Phase I–III, spons
 
 ## Start here
 
-Each project has its own README with an at-a-glance summary, architecture, validation steps and evidence. If you have two minutes, start with Project 02 (least-privilege GitOps), Project 04 (AI with deterministic guardrails) or Project 06 (security-gated CI/CD).
+Each project has its own README with an at-a-glance summary, architecture, validation steps and evidence. If you have two minutes, start with Project 06 (security-gated CI/CD), Project 02 (least-privilege GitOps) or Project 08 (eTMF readiness checks for clinical operations).
 
 | # | Project | What it shows | Technologies | Status |
 | --- | --- | --- | --- | --- |
