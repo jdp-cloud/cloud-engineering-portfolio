@@ -1,6 +1,6 @@
 # Local DevSecOps Pipeline with Jenkins, SonarQube, Trivy and OWASP ZAP
 
-![Jenkins](https://img.shields.io/badge/Jenkins-2.568.3%20LTS-D24939?logo=jenkins&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-2.580.3%20LTS-D24939?logo=jenkins&logoColor=white)
 ![SonarQube](https://img.shields.io/badge/SonarQube-26.8%20Community-4E9BCD?logo=sonarqubeserver&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker%20Compose-local%20only-2496ED?logo=docker&logoColor=white)
 ![Status](https://img.shields.io/badge/status-run%2C%20verified%20and%20torn%20down-brightgreen)
@@ -8,6 +8,8 @@
 A Jenkins pipeline, configured as code, that builds a small Flask app, tests it, scans it six ways (code quality, secrets, dependencies, the image, the Terraform and, once it is deployed to a local container, the running app with OWASP ZAP). It all runs in Docker on one laptop and costs nothing. One run fails on purpose to show that a gate blocks a vulnerable dependency, and the next run, on the fixed code, passed on 2026-10-03. A rerun on 2026-10-04 stopped at the image scan on a base-image package finding; after a small Dockerfile fix it passed all 12 stages again on 2026-10-04 (see [Evidence](#evidence)). Results depend on the date, because the base image and the scanners' databases change.
 
 > **Scope:** This is a local lab, not a production setup. It runs on one machine, builds one small sample app, uses plain HTTP on `127.0.0.1` and, by default, has no cloud account behind it. Two optional stages (Snyk and a Jira ticket on failure, off by default) do talk to those two services. See [Scope and limitations](#scope-and-limitations).
+
+> **Version note (2026-12-03):** Dependabot updated the Jenkins image from 2.568.3 to 2.580.3. The evidence runs in this README used 2.568.3 and have not yet been repeated on 2.580.3.
 
 ## At a glance
 
@@ -64,7 +66,7 @@ flowchart LR
 
     subgraph Lab["Docker Compose network (private)"]
         Seed["seed (one-shot)<br/>builds the git repo"]
-        Jenkins["Jenkins 2.568.3 LTS<br/>Configuration as Code<br/>82 pinned plugins"]
+        Jenkins["Jenkins 2.580.3 LTS<br/>Configuration as Code<br/>82 pinned plugins"]
         Sonar["SonarQube 26.8 Community"]
         Postgres[("Postgres 16.15")]
         DinD["Docker-in-Docker 29.8.1<br/>privileged sidecar, TLS"]

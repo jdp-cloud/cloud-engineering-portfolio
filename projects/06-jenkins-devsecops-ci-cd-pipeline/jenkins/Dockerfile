@@ -29,7 +29,7 @@ ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false -Dhudson.plugins.git.GitSC
 
 # Plugins pinned to exact versions and baked into the image.
 COPY plugins.yaml /usr/share/jenkins/ref/plugins.yaml
-RUN jenkins-plugin-cli --jenkins-version 2.568.3 --plugin-file /usr/share/jenkins/ref/plugins.yaml
+RUN jenkins-plugin-cli --jenkins-version 2.580.3 --plugin-file /usr/share/jenkins/ref/plugins.yaml
 
 # Jenkins Configuration as Code. It holds placeholders only; the values arrive as environment variables.
 COPY casc/jenkins.yaml /usr/share/jenkins/casc/jenkins.yaml
