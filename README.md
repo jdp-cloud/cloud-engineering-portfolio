@@ -92,7 +92,7 @@ Each README states its scope and limitations plainly. These are learning and por
 
 ## Background
 
-I bring 15+ years in clinical drug development, most recently as Associate Director, Clinical Operations. That work included global Phase III oncology trials (on assignment to Merck), a first-in-human Phase I obesity and MASH trial, CRO and vendor oversight, GCP audits, SOP authorship, and preparing a pivotal site for FDA inspection supporting a successful NDA.
+I bring 15+ years in clinical drug development. That work included global Phase III oncology trials (on assignment to Merck), a first-in-human Phase I trial in a NASH program, CRO and vendor oversight, GCP audits, SOP authorship, and preparing a pivotal site for FDA inspection as part of the program that led to a successful NDA and sNDA for the first prodrug stimulant to treat ADHD.
 
 That background shapes how I build: documented controls, least privilege, traceable evidence, and a clear line between what was validated and what was not. The same discipline that keeps a clinical trial inspection-ready applies to cloud environments in regulated industries.
 
