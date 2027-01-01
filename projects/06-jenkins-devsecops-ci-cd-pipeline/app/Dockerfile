@@ -4,7 +4,7 @@
 #   test    -> runtime + test dependencies (the pipeline mounts the sources and runs pytest here)
 #   runtime -> what gets deployed: non-root, no test tooling, no shell-based entrypoint
 # Base image: python:3.12.15-slim-bookworm, pinned by digest (a trailing comment is not allowed on a FROM line).
-FROM python@sha256:e4bc83a3314d078d651f06c8440e9a03ba892ee2f6577437f174abd8731fb343 AS base
+FROM python@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c1c3 AS base
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
